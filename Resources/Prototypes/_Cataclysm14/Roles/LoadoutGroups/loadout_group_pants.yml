@@ -6,6 +6,7 @@
   - LoadoutEntryClothingPantsDutyTan
   - LoadoutEntryClothingPantsDutyCoyoteBrown
   - LoadoutEntryClothingPantsDutyRangerGreen
+  - LoadoutEntryClothingPantsDutyOlive
   - LoadoutEntryClothingPantsDutyBlack
   #MARK: Jeans
   - LoadoutEntryClothingPantsJeansBlue
@@ -26,6 +27,13 @@
   - LoadoutEntryClothingPantsTracksuitYellow
   - LoadoutEntryClothingPantsTracksuitRed
   - LoadoutEntryClothingPantsTracksuitGreen
+  #MARK: Dress Pants
+  - LoadoutEntryClothingPantsDressPantsBlack
+  - LoadoutEntryClothingPantsDressPantsWhite
+  - LoadoutEntryClothingPantsDressPantsLightBlue
+  - LoadoutEntryClothingPantsDressPantsLavender
+  - LoadoutEntryClothingPantsDressPantsLightRed
+  - LoadoutEntryClothingPantsDressPantsLightPink
   fallbacks:
   - LoadoutEntryClothingPantsTracksuitBlack
 
@@ -44,6 +52,11 @@
   id: LoadoutEntryClothingPantsDutyRangerGreen
   equipment:
     pants: ClothingPantsDutyRangerGreen
+
+- type: loadout
+  id: LoadoutEntryClothingPantsDutyOlive
+  equipment:
+    pants: ClothingPantsDutyOlive
 
 - type: loadout
   id: LoadoutEntryClothingPantsDutyBlack
@@ -133,4 +146,33 @@
   equipment:
     pants: ClothingPantsTracksuitGreen
 
+#MARK: Dress Pants
+- type: loadout
+  id: LoadoutEntryClothingPantsDressPantsBlack
+  equipment:
+    pants: ClothingPantsDressPantsBlack
 
+- type: loadout
+  id: LoadoutEntryClothingPantsDressPantsWhite
+  equipment:
+    pants: ClothingPantsDressPantsWhite
+
+- type: loadout
+  id: LoadoutEntryClothingPantsDressPantsLightBlue
+  equipment:
+    pants: ClothingPantsDressPantsLightBlue
+
+- type: loadout
+  id: LoadoutEntryClothingPantsDressPantsLavender
+  equipment:
+    pants: ClothingPantsDressPantsLavender
+
+- type: loadout
+  id: LoadoutEntryClothingPantsDressPantsLightRed
+  equipment:
+    pants: ClothingPantsDressPantsLightRed
+
+- type: loadout
+  id: LoadoutEntryClothingPantsDressPantsLightPink
+  equipment:
+    pants: ClothingPantsDressPantsLightPink

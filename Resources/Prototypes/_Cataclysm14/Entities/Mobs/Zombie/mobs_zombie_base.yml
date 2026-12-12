@@ -3,6 +3,12 @@
   id: BaseMobZombieStats
   abstract: true
   components:
+  - type: Clumsy
+    clumsyDefaultCheck: 1
+    gunShootFailDamage:
+      types:
+        Heat: 51
+    clumsyVaulting: false
   - type: PassiveDamage
     allowedStates:
     - Alive
@@ -42,7 +48,7 @@
       90: 0.7
       95: 0.4
   - type: Stamina
-    critThreshold: 100
+    critThreshold: 50
 
 #MARK: BaseZombie
 - type: entity
@@ -58,7 +64,7 @@
   abstract: true
   components:
   - type: Icon
-    sprite: _Cataclysm14/Mobs/Species/Zombie/parts.rsi
+    sprite: _Cataclysm14/Mobs/Species/Zombies/Zombie/parts.rsi
     state: full
   - type: Sprite
     layers:
@@ -111,6 +117,7 @@
     attackMemoryLength: 10
   - type: MobMover
   - type: StandingState
+  - type: LayingDown
   - type: HumanoidAppearance
     species: SpecieZombieBase
   - type: RandomHumanoidAppearance
@@ -184,11 +191,118 @@
   - type: Body
     prototype: BodyPartSetZombieBase
     requiredLegs: 2
-  - type: MovementSpeedModifier
-#Praise shitmed, this dont do shit, edit the legs inside parts_zomb    baseWalkSpeed : 4.5
-    baseSprintSpeed : 4.5
+  - type: UnshitmedMovementModifier
+    sprintSpeedMod: 1
   - type: MeleeWeapon
     attackRate: 0.8
+    altDisarm: false
+    hidden: true
+    soundHit:
+      collection: AlienClaw
+    animation: WeaponArcBite
+    damage:
+      types:
+        Brute: 8
+        Slash: 5
+
+#MARK: Mob Fat
+- type: entity
+  id: BaseMobZombieFat
+  abstract: true
+  name: fat zombie
+  description: Stumbling as it moves, this corpse of an overweight human regards its surroundings with an empty black gaze.
+  categories: [ HideSpawnMenu ]
+  parent:
+  - MobHumanoidHostileAISimpleMeleeZombieBase
+  - BasePrototypeSpecieZombie
+  - BaseMobZombieStats
+  components:
+  - type: Icon
+    sprite: _Cataclysm14/Mobs/Species/Zombies/ZombieFat/parts.rsi
+    state: full
+  - type: Body
+    prototype: BodyPartSetZombieFatUrist
+    requiredLegs: 2
+  - type: UnshitmedMovementModifier
+    sprintSpeedMod: 0.8
+  - type: HumanoidAppearance
+    species: SpecieZombieFatUrist
+  - type: Inventory
+    templateId: InvTemplateZombieBase
+    displacements:
+      mask:
+        sizeMaps:
+          32:
+            sprite: _Cataclysm14/Mobs/Species/Zombies/ZombieFat/displacement.rsi
+            state: mask
+      neck:
+        sizeMaps:
+          32:
+            sprite: _Cataclysm14/Mobs/Species/Zombies/ZombieFat/displacement.rsi
+            state: neck
+      gloves:
+        sizeMaps:
+          32:
+            sprite: _Cataclysm14/Mobs/Species/Zombies/ZombieFat/displacement.rsi
+            state: hand
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _Cataclysm14/Mobs/Species/Zombies/ZombieFat/displacement.rsi
+            state: jumpsuit
+      pants:
+        sizeMaps:
+          32:
+            sprite: _Cataclysm14/Mobs/Species/Zombies/ZombieFat/displacement.rsi
+            state: pants
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _Cataclysm14/Mobs/Species/Zombies/ZombieFat/displacement.rsi
+            state: outerClothing
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      120: Critical
+      220: Dead
+  - type: MeleeWeapon
+    attackRate: 0.5
+    altDisarm: false
+    hidden: true
+    soundHit:
+      collection: AlienClaw
+    animation: WeaponArcBite
+    damage:
+      types:
+        Brute: 8
+        Slash: 5
+
+#MARK: Mob Smoll
+- type: entity
+  id: BaseMobZombieMini
+  abstract: true
+  name: mini zombie
+  description: It was only a mini, and little is different about it now aside from the hungry look in its eyes. You'd be hard-pressed to not feel like you were killing an actual mini by putting it down.
+  categories: [ HideSpawnMenu ]
+  parent:
+  - MobHumanoidHostileAISimpleMeleeZombieBase
+  - BasePrototypeSpecieZombie
+  - BaseMobZombieStats
+  components:
+  - type: Body
+    prototype: BodyPartSetZombieBase
+    requiredLegs: 2
+  - type: UnshitmedMovementModifier
+    sprintSpeedMod: 0.98
+  - type: HumanoidAppearance
+    species: SpecieZombieMini
+  - type: MobThresholds # twice less than MobZombie HP according to https://cdda-guide.nornagon.net/monster/mon_zombie?v=0.I
+    thresholds:
+      0: Alive
+      50: Critical
+      100: Dead
+  - type: MeleeWeapon
+    attackRate: 0.5
     altDisarm: false
     hidden: true
     soundHit:
@@ -214,9 +328,8 @@
   - type: Body
     prototype: BodyPartSetZombieHeadless
     requiredLegs: 2
-  - type: MovementSpeedModifier
-#Praise shitmed, this dont do shit, edit the legs inside parts_zomb    baseWalkSpeed : 1
-    baseSprintSpeed : 1
+  - type: UnshitmedMovementModifier
+    sprintSpeedMod: 0.75
   - type: MeleeWeapon
     attackRate: 0.8
     altDisarm: false
@@ -264,9 +377,8 @@
   - type: Body
     prototype: BodyPartSetZombieCrawling
     requiredLegs: 2
-  - type: MovementSpeedModifier #has no legs thus it actually works
-    baseWalkSpeed : 2
-    baseSprintSpeed : 2
+  - type: UnshitmedMovementModifier
+    sprintSpeedMod: 0.5
   - type: MeleeWeapon
     attackRate: 0.8
     altDisarm: false
@@ -325,9 +437,8 @@
   - type: Body
     prototype: BodyPartSetZombieBase
     requiredLegs: 2
-  - type: MovementSpeedModifier
-#Praise shitmed, this dont do shit, edit the legs inside parts_zomb    baseWalkSpeed : 4.5
-    baseSprintSpeed : 4.5
+  - type: UnshitmedMovementModifier
+    sprintSpeedMod: 1
   - type: ProjectileBatteryAmmoProvider
     proto: ProjectileLightningZombie
     fireCost: 1
@@ -439,11 +550,10 @@
   - BaseMobZombieStats
   components:
   - type: Body
-    prototype: BodyPartSetZombieRunner
+    prototype: BodyPartSetZombieBase
     requiredLegs: 2
-  - type: MovementSpeedModifier
-#Praise shitmed, this dont do shit, edit the legs inside parts_zomb    baseWalkSpeed : 1
-    baseSprintSpeed : 1
+  - type: UnshitmedMovementModifier
+    sprintSpeedMod: 1.5
   - type: MeleeWeapon
     attackRate: 0.8
     altDisarm: false
@@ -486,11 +596,10 @@
   - BaseMobZombieStats
   components:
   - type: Body
-    prototype: BodyPartSetZombieSprinter
+    prototype: BodyPartSetZombieBase
     requiredLegs: 2
-  - type: MovementSpeedModifier
-#Praise shitmed, this dont do shit, edit the legs inside parts_zomb    baseWalkSpeed : 1
-    baseSprintSpeed : 1
+  - type: UnshitmedMovementModifier
+    sprintSpeedMod: 2
   - type: MeleeWeapon
     attackRate: 0.8
     altDisarm: false
@@ -607,3 +716,99 @@
     radius: 1.2
     energy: 100.0
   - type: Transform
+
+#MARK: Mob Hulk
+- type: entity
+  id: BaseMobZombieHulk
+  abstract: true
+  name: zombie hulk
+  description: A human corpse swollen to the size of six men, with arms as wide as trash cans.
+  categories: [ HideSpawnMenu ]
+  parent:
+  - MobHumanoidHostileAISimpleMeleeZombieBase
+  - BasePrototypeSpecieZombie
+  - BaseMobZombieStats
+  components:
+  - type: Body
+    prototype: BodyPartSetZombieBase
+    requiredLegs: 2
+  - type: MovementSpeedModifier
+  - type: UnshitmedMovementModifier # Hulk way way to fast, their hulk isn't like ours
+    sprintSpeedMod: 0.8
+  - type: HumanoidAppearance
+    species: SpecieZombieHulk
+  - type: MobThresholds # Zombie=80, Hulk=480, boost=480/80=6 aprox https://cdda-guide.nornagon.net/monster/mon_zombie_hulk?v=0.I
+    thresholds:
+      0: Alive
+      590: Critical
+      690: Dead
+  - type: MeleeWeapon
+    attackRate: 0.5
+    altDisarm: false
+    hidden: true
+    soundHit:
+      collection: AlienClaw
+    animation: WeaponArcBite # 2d3 (max6) for zombie, 4d8 (max32) for hulk,
+    damage:                  # with 25 typical survivor will crit from 4 (100/25) attacks
+      types:
+        Slash: 25
+
+#MARK: Mob Smoker
+- type: entity
+  id: BaseMobZombieSmoker
+  abstract: true
+  name: smoker zombie
+  description: A blackened and twisted naked human body. Strips of flesh hang from its frame, and it emits a constant haze of thick black smoke.
+  categories: [ HideSpawnMenu ]
+  parent:
+  - MobHumanoidHostileAISimpleMeleeZombieBase
+  - BasePrototypeSpecieZombie
+  - BaseMobZombieStats
+  components:
+  - type: Sprite
+    layers:
+    - map: ["enum.HumanoidVisualLayers.Handcuffs"] #spam errors if it isn't there, no clue why
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+  - type: Body
+    prototype: BodyPartSetZombieBase
+    requiredLegs: 2
+  - type: MovementSpeedModifier
+  - type: UnshitmedMovementModifier # In Cataclysm DDA: Zombie = 70 spd, Smoker = 110 spd, so 110/70 = 1.57 boost speed
+    sprintSpeedMod: 1.5
+  - type: MobThresholds # Zombie=80, Smoker=75, boost=75/80=0.94 aprox
+    thresholds:
+      0: Alive
+      94: Critical
+      188: Dead
+  - type: MeleeWeapon
+    attackRate: 0.5
+    altDisarm: false
+    hidden: true
+    soundHit:
+      collection: AlienClaw
+    animation: WeaponArcBite # 2d3 (max6) for zombie, 1d6 bash + 2cut (max8) for smoker,
+    damage:
+      types:
+        Brute: 9
+        Slash: 7
+  - type: AutoEmote
+    emotes:
+    - SmokerCough
+  - type: Smoker
+    tongueMinRange: 2
+    tongueMaxRange: 10
+    tongueBreakRange: 10
+    tonguePullSpeed: 5
+    tongueStopDistance: 0.85
+    strugglePressInterval: 0.08
+    struggleRequiredProgress: 100
+    struggleProgressPerPress: 5
+    struggleDecayPerSecond: 12
+    smokeDeathDelay: 5
+    smokeEmitterPrototype: SmokerSmokeEmitter
+  - type: ActionGrant
+    actions:
+    - ActionSmokerTongue

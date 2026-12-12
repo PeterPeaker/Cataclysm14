@@ -9,9 +9,20 @@ panic_bunker.disable_with_admins = false
 panic_bunker.enable_without_admins = false
 panic_bunker.custom_reason = ""
 map = "CataDev"
+defaultpreset = "Extended"
+fallbackenabled = true
+fallbackpreset = "Extended"
+
+[vote]
+# disables voting, we a commie state in this bitch
+autovote_enabled = false
+
+# democracy? NO
+preset_autovote_enabled = false
+map_autovote_enabled = false
 
 [chat]
-motd = "Welcome to Cataclysm14. Your starts here, and ends soon. Be sure to join our Discord."
+motd = "Welcome to Cataclysm14. Your story starts here, and ends soon. Be sure to join our Discord."
 
 [console]
 login_host_user = "STALKER ARENA"
@@ -46,14 +57,14 @@ show_ooc_patron_color = false
 discord_channel_id = 1331042209172164639
 
 [shuttle]
-auto_call_time = 360
+auto_call_time = 720
 mass_limit = 0
 
 [surgery]
 can_operate_on_self = true
 
 [nf14.respawn]
-time = 240
+time = 60
 
 # [hub]
 # advertise = 1
