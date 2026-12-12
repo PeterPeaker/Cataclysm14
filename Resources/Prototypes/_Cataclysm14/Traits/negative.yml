@@ -1,0 +1,14 @@
+
+- type: trait
+  id: HemophiliaCDDA
+  name: Hemophilia
+  description: "Johhny"
+  category: negative
+  cost: -4
+  speciesBlacklist:
+  - IPC
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: Hemophilia

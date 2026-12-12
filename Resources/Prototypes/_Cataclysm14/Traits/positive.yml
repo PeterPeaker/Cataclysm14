@@ -1,0 +1,14 @@
+
+- type: trait
+  id: HemophiliaCDDA2
+  name: Hemophilia
+  description: "Johhny Be"
+  category: positive
+  cost: 5
+  speciesBlacklist:
+  - IPC
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: Hemophilia
