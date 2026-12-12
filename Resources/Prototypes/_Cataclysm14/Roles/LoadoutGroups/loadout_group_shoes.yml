@@ -2,7 +2,7 @@
   id: LoadoutGroupShoes
   name: loadout-group-shoes
   loadouts:
-  #Sneakers
+  #MARK: Sneakers
   - LoadoutEntryClothingShoesSneakersWhite
   - LoadoutEntryClothingShoesSneakersRed
   - LoadoutEntryClothingShoesSneakersBlue
@@ -10,13 +10,17 @@
   - LoadoutEntryClothingShoesSneakersYellow
   - LoadoutEntryClothingShoesSneakersPurple
   - LoadoutEntryClothingShoesSneakersBlack
-  #Workboots
+  #MARK: Workboots
   - LoadoutEntryClothingShoesBootsWorkbootsTan
   - LoadoutEntryClothingShoesBootsWorkbootsOlive
   - LoadoutEntryClothingShoesBootsWorkbootsBlack
   - LoadoutEntryClothingShoesBootsWorkbootsRangerGreen
   - LoadoutEntryClothingShoesBootsWorkbootsCoyoteBrown
   - LoadoutEntryClothingShoesBootsWorkbootsWhite
+  #MARK: Laceup Shoes
+  - LoadoutEntryClothingShoesBootsLaceup
+  #MARK: Unlocks
+  - LoadoutEntryClothingShoesReebokAlienStompers
   fallbacks:
   - LoadoutEntryClothingShoesSneakersBlack
 
@@ -86,3 +90,27 @@
   id: LoadoutEntryClothingShoesBootsWorkbootsWhite
   equipment:
     shoes: ClothingShoesBootsWorkbootsWhite
+
+#MARK: Laceup Shoes
+- type: loadout
+  id: LoadoutEntryClothingShoesBootsLaceup
+  equipment:
+    shoes: ClothingShoesBootsLaceup
+
+#MARK: Reebok Alien Stompers
+- type: loadout
+  id: LoadoutEntryClothingShoesReebokAlienStompers
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ReebokAlienStompersTimer
+  equipment:
+    shoes: ClothingShoesReebokAlienStompers
+
+#MARK: Unlocks
+- type: loadoutEffectGroup
+  id: ReebokAlienStompersTimer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 180000 # 50 hours

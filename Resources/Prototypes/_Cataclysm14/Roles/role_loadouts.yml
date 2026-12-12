@@ -8,3 +8,23 @@
   - LoadoutGroupEyewear
   - LoadoutGroupHat
   - LoadoutGroupShirt
+  - LoadoutGroupNeck
+
+- type: roleLoadout
+  id: JobProfessionPriest
+  groups:
+  - LoadoutGroupPants
+  - LoadoutGroupShoes
+  - LoadoutGroupPriestEyewear
+  - LoadoutGroupPriestHat
+  - LoadoutGroupPriestShirt
+  - LoadoutGroupPriestGear
+  - LoadoutGroupPriestAccessories
+
+- type: roleLoadout
+  id: JobProfessionPoliceOfficer
+  groups:
+  - LoadoutGroupPoliceOfficerUniform
+  - LoadoutGroupPoliceOfficerVest
+  - LoadoutGroupPoliceOfficerFaceCovering
+  - LoadoutGroupNeck
