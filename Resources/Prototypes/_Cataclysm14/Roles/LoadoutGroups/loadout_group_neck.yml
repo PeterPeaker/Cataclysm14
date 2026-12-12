@@ -1,0 +1,56 @@
+- type: loadoutGroup
+  id: LoadoutGroupNeck
+  name: loadout-group-neck
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  #MARK: Colored Ties
+  - LoadoutEntryClothingNeckTieColoredWhite
+  - LoadoutEntryClothingNeckTieColoredRed
+  - LoadoutEntryClothingNeckTieColoredBlue
+  - LoadoutEntryClothingNeckTieColoredGreen
+  - LoadoutEntryClothingNeckTieColoredYellow
+  - LoadoutEntryClothingNeckTieColoredPurple
+  - LoadoutEntryClothingNeckTieColoredBlack
+  - LoadoutEntryClothingNeckTieColoredBeige
+
+#MARK: Colored Ties
+- type: loadout
+  id: LoadoutEntryClothingNeckTieColoredWhite
+  equipment:
+    neck: ClothingNeckTieColoredWhite
+
+- type: loadout
+  id: LoadoutEntryClothingNeckTieColoredRed
+  equipment:
+    neck: ClothingNeckTieColoredRed
+
+- type: loadout
+  id: LoadoutEntryClothingNeckTieColoredBlue
+  equipment:
+    neck: ClothingNeckTieColoredBlue
+
+- type: loadout
+  id: LoadoutEntryClothingNeckTieColoredGreen
+  equipment:
+    neck: ClothingNeckTieColoredGreen
+
+- type: loadout
+  id: LoadoutEntryClothingNeckTieColoredYellow
+  equipment:
+    neck: ClothingNeckTieColoredYellow
+
+- type: loadout
+  id: LoadoutEntryClothingNeckTieColoredPurple
+  equipment:
+    neck: ClothingNeckTieColoredPurple
+
+- type: loadout
+  id: LoadoutEntryClothingNeckTieColoredBlack
+  equipment:
+    neck: ClothingNeckTieColoredBlack
+
+- type: loadout
+  id: LoadoutEntryClothingNeckTieColoredBeige
+  equipment:
+    neck: ClothingNeckTieColoredBeige

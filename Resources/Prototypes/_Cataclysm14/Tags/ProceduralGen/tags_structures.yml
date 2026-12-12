@@ -8,6 +8,12 @@
 
 #MARK: City Buildings
   - type: Tag
+    id: CataStructureClothingShopSmall26x26
+
+  - type: Tag
+    id: CataStructurePharmacy26x26
+
+  - type: Tag
     id: CataStructureGunshopSmall26x26
 
   - type: Tag
@@ -24,6 +30,23 @@
 
   - type: Tag
     id: CataStructureHouseMedium52x52
+  
+  - type: Tag
+    id: CataStructureConstructionSite13x13
+
+  - type: Tag
+    id: CataStructureFurnitureShop26x26
+
+  - type: Tag
+    id: CataStructureMediumMall65x65
+  
+  - type: Tag
+    id: CataStructureGasStation26x26
+
+#MARK: Military Things
+
+  - type: Tag
+    id: CataStructureMilitaryStorageRoom13x13
 
 #MARK: Special Buildings
 
@@ -84,3 +107,18 @@
     id: CataStructureSpawnerRoadGrayWhiteSidewalkBaseCornerLong26x26
   - type: Tag
     id: CataStructureSpawnerRoadGrayWhiteSidewalkBaseEnd13x13
+
+  - type: Tag
+    id: CataStructureSpawnerRoadBlockStraight13x13
+
+#MARK: Storage Unit
+  - type: Tag
+    id: CataStructureSpawnerStorageUnit39x39
+
+#MARK: Cabin
+  - type: Tag
+    id: CataStructureCabin13x13
+
+#MARK: Graveyard
+  - type: Tag
+    id: CataStructureSpawnerSmallGraveyard13x13
