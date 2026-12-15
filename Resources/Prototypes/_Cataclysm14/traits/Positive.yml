@@ -1,0 +1,23 @@
+ - type: trait
+   id: MoneyBoyCata14
+   name: trait-cata14-money-name
+   description: trait-cata14-money-desc
+   category: PostitvesNegatives
+   cost: -5
+   components:
+   - type: Ironman
+   traitGear: MoneyDollars100
+
+ - type: trait
+   id: Fasthealer
+   name: trait-cata14-fastheal-name
+   description: trait-cata14-fastheal-name-desc
+   category: PostitvesNegatives
+   cost: 6
+   components:
+   - type: PlateletFactories
+     intervalSeconds: 1
+     damagePerInterval:
+       groups:
+         Brute: -2
+         Burn: -2

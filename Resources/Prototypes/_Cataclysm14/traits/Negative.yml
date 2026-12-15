@@ -1,0 +1,18 @@
+ - type: trait
+   id: LightweightDrunkCata14
+   name: trait-cata14-lightweight-name
+   description: trait-cata14-lightweight-desc
+   category: PostitvesNegatives
+   cost: -1
+   components:
+   - type: LightweightDrunk
+     boozeStrengthMultiplier: 1.75
+
+ - type: trait
+   id: SnoringCata14
+   name: trait-cata14-snoring-name
+   description: trait-cata14-snoring-desc
+   category: PostitvesNegatives
+   cost: -3
+   components:
+   - type: Snoring

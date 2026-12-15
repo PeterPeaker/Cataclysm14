@@ -1,9 +1,24 @@
 - type: gamePreset
+  id: Cataclsymplaceholder
+  alias:
+    - standard
+    - monostandard
+  name: SheldonLeeCooper
+  description: placeholder
+  showInVote: false # Placeholder!!! -Wassuy
+  respawnMultiplier: 0.25
+  autobalancerEnabled: false
+  supportedMaps: CataplaceholderMapPool
+  minPlayers: 1
+  rules:
+    - PlanetaryStationGameRule
+
+- type: gamePreset
   id: CataclysmStandardSubstructure
   alias:
     - standard
     - monostandard
-  name: mono-standard-title
+  name: Cataclysm
   description: mono-standard-description
   showInVote: true
   rules:
@@ -14,7 +29,7 @@
   alias:
     - standard
     - monostandard
-  name: mono-standard-title
+  name: CataclysmNewEngland
   description: mono-standard-description
   showInVote: true
   rules:

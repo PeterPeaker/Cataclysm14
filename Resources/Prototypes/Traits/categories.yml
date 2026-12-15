@@ -1,18 +1,24 @@
-- type: traitCategory
-  id: Disabilities
-  name: trait-category-disabilities
+#- type: traitCategory
+#  id: Disabilities
+#  name: trait-category-disabilities
 
-- type: traitCategory
-  id: SpeechTraits
-  name: trait-category-speech
-  maxTraitPoints: 2
+#- type: traitCategory
+#  id: SpeechTraits
+#  name: trait-category-speech
+#  maxTraitPoints: 2
 
-- type: traitCategory
-  id: Quirks
-  name: trait-category-quirks
+#- type: traitCategory
+#  id: Quirks
+#  name: trait-category-quirks
 
 # Mono
+#- type: traitCategory
+#  id: Physical
+#  name: trait-category-physical
+#  maxTraitPoints: 6
+
+# Cata14
 - type: traitCategory
-  id: Physical
-  name: trait-category-physical
-  maxTraitPoints: 6
+  id: PostitvesNegatives
+  name: trait-cata14-category-positives-negatives
+  maxTraitPoints: 8
