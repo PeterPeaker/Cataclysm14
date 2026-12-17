@@ -32,6 +32,7 @@
           variation: 0.1
           pitch: 1.2
       fireRate: 10
+      selectedMode: SemiAuto
       availableModes:
         - SemiAuto
     - type: ItemSlots

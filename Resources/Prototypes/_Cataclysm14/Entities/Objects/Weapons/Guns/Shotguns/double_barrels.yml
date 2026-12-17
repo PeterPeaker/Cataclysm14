@@ -34,9 +34,9 @@
     - Burst
     - SemiAuto
     burstCooldown: 0.3
-    burstFireRate: 3
+    burstFireRate: 6
     shotsPerBurst: 2
-    fireRate: 1.5
+    fireRate: 3
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
       params:
